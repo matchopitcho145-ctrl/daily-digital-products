@@ -1,0 +1,44 @@
+name: Daily Product Idea
+
+on:
+  schedule:
+    - cron: '0 8 * * *'  # 08:00 UTC = 09:00 Morocco
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Run product generation script
+        run: python generate_product.py
+
+      - name: Update index.html with new product link
+        run: |
+          NEW_FILE=$(ls -t product_idea_*.html | head -1)
+          TITLE=$(grep -oP '(?<=<h2>).*?(?=</h2>)' "$NEW_FILE")
+          echo "<li><a href=\"$NEW_FILE\">$TITLE</a></li>" >> index.html
+
+      - name: Configure Git
+        run: |
+          git config user.name "Aether Bot"
+          git config user.email "aether@example.com"
+
+      - name: Set remote URL with token
+        run: |
+          git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/matchopitcho145-ctrl/daily-digital-products.git
+
+      - name: Commit and push changes
+        run: |
+          git add .
+          git commit -m "Add product for $(date +%Y-%m-%d)" || true
+          git push origin main
