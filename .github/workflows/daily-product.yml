@@ -42,3 +42,7 @@ jobs:
           git add .
           git commit -m "Add product for $(date +%Y-%m-%d)" || true
           git push origin main
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 8 * * *' # 08:00 UTC
