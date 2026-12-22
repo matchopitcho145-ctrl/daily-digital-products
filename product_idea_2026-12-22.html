@@ -17,10 +17,20 @@
         .list {
             margin-top: 20px;
         }
+        .price {
+            font-weight: bold;
+            margin: 10px 0;
+        }
     </style>
 </head>
 <body>
     <h2>حاسبة مصاريف بسيطة</h2>
+    <div class="price">
+        <strong>سعر المنتج:</strong> 5.0 USD
+    </div>
+    <a href="https://checkout.stripe.com/c/pay/buy_product?amount=5.00&currency=usd" target="_blank">
+        <button class="buy-button">اشترِ الآن</button>
+    </a>
     <div>
         <input type="text" id="desc" placeholder="الوصف">
         <input type="number" id="amount" placeholder="المبلغ">

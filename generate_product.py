@@ -1,9 +1,14 @@
 import datetime
 
-# Simple product: "حاسبة مصاريف بسيطة"
 product_name = "حاسبة مصاريف بسيطة"
+product_price = 5.00  # price in USD
 
-html_template = """<!DOCTYPE html>
+# Payment URLs (replace with your real Stripe payment/donation links)
+product_buy_url = "https://checkout.stripe.com/c/pay/buy_product?amount=5.00&currency=usd"
+donation_url = "https://checkout.stripe.com/c/d/donate?amount=5.00&currency=usd"
+
+# Build HTML parts
+html = """<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -22,10 +27,20 @@ html_template = """<!DOCTYPE html>
         .list {
             margin-top: 20px;
         }
+        .price {
+            font-weight: bold;
+            margin: 10px 0;
+        }
     </style>
 </head>
 <body>
     <h2>__PRODUCT_NAME__</h2>
+    <div class="price">
+        <strong>سعر المنتج:</strong> {price} USD
+    </div>
+    <a href="{buy_url}" target="_blank">
+        <button class="buy-button">اشترِ الآن</button>
+    </a>
     <div>
         <input type="text" id="desc" placeholder="الوصف">
         <input type="number" id="amount" placeholder="المبلغ">
@@ -60,10 +75,14 @@ html_template = """<!DOCTYPE html>
 </html>
 """
 
-html_content = html_template.replace("__PRODUCT_NAME__", product_name)
+# Replace markers
+html = html.replace("__PRODUCT_NAME__", product_name)
+html = html.replace("{price}", str(product_price))
+html = html.replace("{buy_url}", product_buy_url)
 
+# Write file
 today = datetime.date.today().isoformat()
 filename = f"product_idea_{today}.html"
 with open(filename, "w", encoding="utf-8") as f:
-    f.write(html_content)
+    f.write(html)
 print(f"Generated {filename}")
