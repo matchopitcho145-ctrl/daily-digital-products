@@ -1,1 +1,3 @@
-# Daily Digital Products\n\nAutomation repository for daily digital products and juice shop.\n
+# Daily Digital Products
+
+Automation repository for daily digital products and juice shop.
